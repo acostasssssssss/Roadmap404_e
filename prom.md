@@ -1,51 +1,22 @@
-Actúa como un desarrollador frontend senior especializado en React, TypeScript, diseño UI/UX interactivo, animaciones fluidas y gráficos 3D en la web. Tu prioridad es escribir código limpio, accesible, tipado estricto y visualmente atractivo pensado para un estudiante de 11 a 13 años (claro, dinámico y sin saturación visual).
+Actúa como un desarrollador frontend senior especializado en React, TypeScript y UX educativo gamificado.
 
-Vamos con el Paso 3 del proyecto "Ruta Code": instalar Three.js y construir los componentes base de UI, Layout y la escena 3D interactiva. Todavía NO implementes las secciones de la landing ni modifiques `App.tsx`.
+Vamos a hacer 3 ajustes puntuales sobre el Bloque 1 (sin dañar los demás módulos):
 
-Sigue estos pasos exactos:
+1. Reemplaza los 2 primeros videos de la Etapa 01 (`computador`) en `src/data/roadmapData.ts`:
+   - `m1-v1`: `day: 1`, `dayLabel: 'Día 1 · Conoce el PC'`, `title: '¿Qué es una PC y para qué sirve?'`, `type: 'short'`, `youtubeId: '28uCtxfVtcE'`, `duration: '1 min'`, `tag: 'Short Visual'`.
+   - `m1-v2`: `day: 1`, `dayLabel: 'Día 1 · Conoce el PC'`, `title: '¿Cómo funciona una PC por dentro?'`, `type: 'short'`, `youtubeId: 'x3ykGqS1G50'`, `duration: '54 s'`, `tag: 'Short Visual'`.
+   - Conserva intactos `m1-v3` y `m1-v4` del Día 2.
 
-1. Instala Three.js para la escena 3D:
-   - `npm install three`
-   - `npm install -D @types/three`
+2. Completa la Etapa 03 (`lenguajes` — El mapa de lenguajes) en `src/data/roadmapData.ts` para que tenga 4 videos (2 por día) e incluya explícitamente qué es un lenguaje de programación:
+   - `m3-v1`: `day: 1`, `dayLabel: 'Día 1 · ¿Qué es un lenguaje?'`, `title: '¿Qué son los lenguajes de programación y para qué sirven?'`, `type: 'video'`, `youtubeId: 'pWw4UtQhdek'`, `duration: '~2 min'`, `tag: 'Video Corto'`.
+   - `m3-v2`: `day: 1`, `dayLabel: 'Día 1 · ¿Qué es un lenguaje?'`, `title: '¿Qué lenguaje de programación elegir?'`, `type: 'short'`, `youtubeId: '5QNvBv35PGw'`, `duration: '1 min'`, `tag: 'Short Visual'`.
+   - `m3-v3`: `day: 2`, `dayLabel: 'Día 2 · Estructura vs Lógica'`, `title: 'HTML no programa, HTML estructura'`, `type: 'short'`, `youtubeId: 'FzM7ZInQ_Rk'`, `duration: '1 min'`, `tag: 'Short Visual'`.
+   - `m3-v4`: `day: 2`, `dayLabel: 'Día 2 · Estructura vs Lógica'`, `title: 'Hay algo más importante que el lenguaje'`, `type: 'short'`, `youtubeId: 'NNIcojlMp2c'`, `duration: '42 s'`, `tag: 'Short Visual'`.
+   - Asegúrate también de que la primera pregunta del `quiz` de la Etapa 03 evalúe directamente el concepto de "¿Qué es un lenguaje de programación?" (ej. el idioma que usamos para darle instrucciones al computador).
 
-2. Implementa `src/components/ui/Reveal.tsx`:
-   - Componente wrapper usando `framer-motion` (`motion.div`).
-   - Props: `children`, `className?: string`, `delay?: number`, `y?: number` (por defecto `24`).
-   - Anima `opacity: 0, y` hacia `opacity: 1, y: 0` cuando entra en viewport (`viewport={{ once: true, amount: 0.15 }}`) con una transición suave (`duration: 0.55`, `ease: [0.22, 1, 0.36, 1]`).
+3. Verifica y mejora el feedback visual del Quiz en `src/components/map/MissionDeckModal.tsx`:
+   - Cada pregunta tiene una única opción correcta (`correctIndex`).
+   - Al seleccionar la opción correcta: resalta el botón en verde menta (`border-mint bg-mint/15 text-emerald-200`), muestra un icono de check (`CheckCircle2` de `lucide-react`) a la derecha y despliega el texto de `feedback` en verde.
+   - Al seleccionar una opción incorrecta: resalta esa opción en rojo suave (`border-rose-400/70 bg-rose-500/15 text-rose-200`), muestra una **X** (`XCircle` de `lucide-react`) a la derecha, muestra un mensaje amigable `"¡Casi! Prueba con otra opción 💡"` y permite seguir intentando hasta seleccionar la correcta.
 
-3. Implementa `src/components/ui/ProgressBar.tsx`:
-   - Props: `completed: number`, `total: number`, `percentage: number`, `onReset?: () => void`.
-   - Muestra el texto `"Progreso de la guía"` y `"{completed} de {total} temas"` (con un badge o emoji motivador cuando llegue al 100%, ej: `"¡Ruta completada! 🎉"`).
-   - Barra animada con `framer-motion` usando degradado `from-violet via-sky to-mint`.
-   - Si `completed > 0` y existe `onReset`, muestra un botón discreto `"Reiniciar"` (con confirmación simple `window.confirm` antes de borrar el progreso).
-
-4. Implementa `src/components/ui/VideoModal.tsx`:
-   - Props: `video: VideoResource | null`, `onClose: () => void`.
-   - Usa `AnimatePresence` y `motion.div` de `framer-motion` para animar la entrada/salida del modal y el backdrop oscuro con blur.
-   - Cierra el modal al hacer clic fuera, al presionar el botón de cerrar (icono `X` de `lucide-react`) o al presionar la tecla `Escape`. Bloquea el scroll del `body` mientras esté abierto.
-   - Muestra:
-     - Cabecera con el tag del video (`Visual`, `Teórico-Práctico`, etc.), duración y título.
-     - Reproductor embebido 16:9 responsivo usando `https://www.youtube-nocookie.com/embed/${video.youtubeId}?rel=0&modestbranding=1` con `allowFullScreen`.
-     - Pie del modal con la descripción breve del video y un botón destacado **"Ver directamente en YouTube"** (con icono `ExternalLink` de `lucide-react`) que abra `https://www.youtube.com/watch?v=${video.youtubeId}` en una pestaña nueva (`target="_blank" rel="noopener noreferrer"`), para que el estudiante elija si verlo en la página o en YouTube.
-
-5. Implementa `src/components/three/HeroScene3D.tsx`:
-   - Escena 3D interactiva usando `three` dentro de un `useRef` + `useEffect` (con limpieza completa de renderer, geometrías, materiales y listeners en el unmount para evitar fugas de memoria).
-   - Diseño visual pensado para niños/jóvenes y acorde a la paleta de Ruta Code (`#705CF6` violeta, `#19B887` menta, `#4B9CF5` cielo):
-     - Un objeto central flotante (por ejemplo, un icosaedro/cristal geométrico con doble capa: núcleo con brillo suave + malla wireframe brillante).
-     - Dos anillos orbitales inclinados girando suavemente en sentidos opuestos.
-     - Un campo sutil de partículas/estrellas flotando alrededor.
-   - Interactividad: la escena debe reaccionar suavemente al movimiento del mouse (inclinación/rotación con interpolación `lerp`) y mantener una rotación constante tranquila si no se mueve el mouse.
-   - Responsivo: usa `ResizeObserver` para ajustarse al tamaño de su contenedor y `Math.min(window.devicePixelRatio, 2)` para buen rendimiento.
-   - Respeta `prefers-reduced-motion` (si está activo, renderiza la escena estática o con movimiento mínimo).
-
-6. Implementa `src/components/layout/Navbar.tsx`:
-   - Props: `completedCount: number`, `totalCount: number`.
-   - Header fijo superior con fondo oscuro translúcido (`bg-ink/90 backdrop-blur-xl border-b border-white/10 text-white`), fiel al diseño del borrador:
-     - Logo a la izquierda: caja redondeada violeta con la letra `R` y texto `RUTACODE` (`CODE` en `text-violet-300`).
-     - Enlaces desktop: `La ruta` (`#ruta`), `Fundamentos` (`#fundamentos`), `Herramientas` (`#herramientas`), `Python` (`#python`).
-     - A la derecha: una píldora compacta que muestre el progreso actual (ej. `✓ 2/5`), botón `"Comenzar ↗"` hacia `#ruta` y un menú móvil funcional con botón hamburguesa (`Menu` / `X` de `lucide-react`) para pantallas pequeñas.
-
-7. Implementa `src/components/layout/Footer.tsx`:
-   - Footer oscuro (`bg-ink text-white`) limpio y fiel al borrador: logo `RUTACODE`, frase `"Aprender, experimentar y crear. Un paso a la vez."` y etiqueta `"Guía educativa para principiantes · 11 a 13 años"`.
-
-Al finalizar, ejecuta `npx tsc --noEmit` para asegurar 0 errores de TypeScript y dame un resumen breve de lo implementado.
+4. Ejecuta `npx tsc --noEmit` y `npm run build` para confirmar 0 errores.

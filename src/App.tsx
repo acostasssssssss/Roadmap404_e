@@ -1,121 +1,302 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useMemo, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { BookOpen, Check, Compass, PlayCircle, X } from 'lucide-react'
+import { GameHud } from './components/layout/GameHud'
+import { MissionDeckModal } from './components/map/MissionDeckModal'
+import { RoadmapMap } from './components/map/RoadmapMap'
+import { SpaceBackground3D } from './components/three/SpaceBackground3D'
+import { MENTOR_TIPS, MISSION_NODES } from './data/roadmapData'
+import { useProgress } from './hooks/useProgress'
+import type { MissionNode } from './types/roadmap'
 
-function App() {
-  const [count, setCount] = useState(0)
+type MentorTab = 'tips' | 'answers'
+
+export function App() {
+  const {
+    completedIds,
+    isCompleted,
+    toggleMission,
+    isVideoWatched,
+    toggleVideoWatched,
+    answers,
+    saveAnswer,
+    getAnswer,
+    completedCount,
+    totalCount,
+    percentage,
+    totalXp,
+    level,
+    resetProgress,
+  } = useProgress(MISSION_NODES)
+
+  const [selectedNode, setSelectedNode] = useState<MissionNode | null>(null)
+  const [mentorOpen, setMentorOpen] = useState(false)
+  const [mentorTab, setMentorTab] = useState<MentorTab>('tips')
+
+  useEffect(() => {
+    if (!mentorOpen) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMentorOpen(false)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [mentorOpen])
+
+  const answeredNodes = useMemo(
+    () =>
+      MISSION_NODES.filter((node) => {
+        const text = (answers[node.id] ?? '').trim()
+        const watchedCount =
+          node.submodules?.filter((v) => isVideoWatched(v.id)).length ?? 0
+        return text.length > 0 || watchedCount > 0 || isCompleted(node.id)
+      }),
+    [answers, isVideoWatched, isCompleted],
+  )
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="relative min-h-screen text-white">
+      <SpaceBackground3D />
 
-      <div className="ticks"></div>
+      <GameHud
+        level={level}
+        completedCount={completedCount}
+        totalCount={totalCount}
+        percentage={percentage}
+        totalXp={totalXp}
+        onOpenMentor={() => setMentorOpen(true)}
+        onResetProgress={resetProgress}
+      />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <main className="relative z-10 pb-10 pt-6">
+        {/* Compact single-line header + world legend */}
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Tu mapa de misiones
+          </h1>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+          <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-violet/35 bg-violet/15 px-3 py-1 text-violet-200 backdrop-blur-md">
+              <span
+                className="h-2 w-2 rounded-full bg-violet-300"
+                aria-hidden="true"
+              />
+              Mundo 1: Fundamentos
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-sky/35 bg-sky/15 px-3 py-1 text-sky-200 backdrop-blur-md">
+              <span
+                className="h-2 w-2 rounded-full bg-sky-300"
+                aria-hidden="true"
+              />
+              Mundo 2: Era IA
+            </span>
+          </div>
+        </div>
+
+        <RoadmapMap
+          nodes={MISSION_NODES}
+          completedIds={completedIds}
+          onSelectNode={setSelectedNode}
+        />
+      </main>
+
+      {/* Interactive 3-Slide Mission Modal */}
+      <MissionDeckModal
+        node={selectedNode}
+        isCompleted={selectedNode ? isCompleted(selectedNode.id) : false}
+        onClose={() => setSelectedNode(null)}
+        onToggleComplete={toggleMission}
+        isVideoWatched={isVideoWatched}
+        onToggleVideoWatched={toggleVideoWatched}
+        answer={selectedNode ? getAnswer(selectedNode.id) : ''}
+        onSaveAnswer={saveAnswer}
+      />
+
+      {/* Discreet 2-Tab Mentor Guide Drawer */}
+      <AnimatePresence>
+        {mentorOpen && (
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-end bg-[#060913]/75 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setMentorOpen(false)}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="mentor-drawer-title"
+          >
+            <motion.aside
+              className="flex h-full w-full max-w-md flex-col border-l border-white/15 bg-[#11182B]/95 p-6 text-white shadow-2xl backdrop-blur-2xl"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
+                <div>
+                  <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[.18em] text-sky-300">
+                    <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+                    Modo Mentor
+                  </p>
+                  <h2
+                    id="mentor-drawer-title"
+                    className="mt-1 text-xl font-bold text-white"
+                  >
+                    Guía y seguimiento
+                  </h2>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setMentorOpen(false)}
+                  aria-label="Cerrar guía mentor"
+                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition hover:bg-white/15 hover:text-white"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+
+              {/* 2 Tabs */}
+              <div className="mt-4 grid grid-cols-2 gap-2 rounded-2xl bg-white/[.04] p-1">
+                <button
+                  type="button"
+                  onClick={() => setMentorTab('tips')}
+                  className={`cursor-pointer rounded-xl px-3 py-2 text-xs font-bold transition ${
+                    mentorTab === 'tips'
+                      ? 'bg-violet text-white shadow'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  Consejos
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMentorTab('answers')}
+                  className={`inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
+                    mentorTab === 'answers'
+                      ? 'bg-violet text-white shadow'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <span>Respuestas de Elías</span>
+                  {answeredNodes.length > 0 && (
+                    <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
+                      {answeredNodes.length}
+                    </span>
+                  )}
+                </button>
+              </div>
+
+              {/* Tab Body */}
+              <div className="custom-scrollbar mt-4 flex-1 overflow-y-auto pr-1">
+                {mentorTab === 'tips' ? (
+                  <div className="space-y-3">
+                    <p className="text-xs leading-5 text-slate-300">
+                      El mentor no da todas las respuestas: acompaña el proceso,
+                      despierta preguntas y deja espacio para experimentar.
+                    </p>
+                    {MENTOR_TIPS.map((tip) => (
+                      <div
+                        key={tip.title}
+                        className="rounded-2xl border border-white/10 bg-white/[.05] p-4"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <span className="text-xl" aria-hidden="true">
+                            {tip.emoji}
+                          </span>
+                          <h3 className="text-sm font-bold text-white">
+                            {tip.title}
+                          </h3>
+                        </div>
+                        <p className="mt-1.5 text-xs leading-5 text-slate-300">
+                          {tip.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                ) : answeredNodes.length === 0 ? (
+                  <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/[.02] p-6 text-center">
+                    <BookOpen
+                      className="h-8 w-8 text-slate-500"
+                      aria-hidden="true"
+                    />
+                    <p className="mt-3 text-sm font-bold text-white">
+                      Aún no hay registros en la bitácora
+                    </p>
+                    <p className="mt-1 text-xs leading-5 text-slate-400">
+                      Cuando Elías marque videos vistos o escriba sus respuestas
+                      en las misiones, podrás revisar todo aquí.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {answeredNodes.map((node) => {
+                      const written = (answers[node.id] ?? '').trim()
+                      const totalSub = node.submodules?.length ?? 0
+                      const watchedSub =
+                        node.submodules?.filter((v) => isVideoWatched(v.id))
+                          .length ?? 0
+                      const done = isCompleted(node.id)
+
+                      return (
+                        <div
+                          key={node.id}
+                          className="rounded-2xl border border-white/10 bg-white/[.05] p-4"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="text-xs font-bold text-white">
+                              {node.emoji} {node.number} · {node.title}
+                            </p>
+                            {done && (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-mint/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                                <Check
+                                  className="h-3 w-3 stroke-[3]"
+                                  aria-hidden="true"
+                                />
+                                Lograda
+                              </span>
+                            )}
+                          </div>
+
+                          {totalSub > 0 && (
+                            <p className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-sky-300">
+                              <PlayCircle
+                                className="h-3.5 w-3.5"
+                                aria-hidden="true"
+                              />
+                              Videos vistos: {watchedSub}/{totalSub}
+                            </p>
+                          )}
+
+                          {written ? (
+                            <div className="mt-2.5 rounded-xl border border-white/10 bg-[#0B1020]/80 p-3 text-xs leading-5 text-slate-200">
+                              &ldquo;{written}&rdquo;
+                            </div>
+                          ) : (
+                            <p className="mt-2 text-[11px] italic text-slate-400">
+                              Sin respuesta escrita todavía.
+                            </p>
+                          )}
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-5 border-t border-white/10 pt-4 text-xs text-slate-400">
+                Guía educativa para principiantes · 11 a 13 años
+              </div>
+            </motion.aside>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   )
 }
 

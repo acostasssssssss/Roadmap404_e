@@ -1,67 +1,180 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import type { MissionNode, PlayerLevel } from '../types/roadmap'
 import { fireCompletionConfetti, fireTopicConfetti } from '../utils/confetti'
 
-const STORAGE_KEY = 'rutacode-progress-v1'
+const STORAGE_KEY = 'rutacode-v2-progress'
 
-function loadSavedProgress(validIds: string[]): string[] {
-  if (typeof window === 'undefined') return []
+const LEVELS: PlayerLevel[] = [
+  { number: 1, title: 'Explorador', emoji: '🧭', minXp: 0 },
+  { number: 2, title: 'Constructor', emoji: '🛠️', minXp: 300 },
+  { number: 3, title: 'Coder Python', emoji: '🐍', minXp: 600 },
+  { number: 4, title: 'Creador IA', emoji: '🤖', minXp: 950 },
+]
+
+interface StoredProgress {
+  completedIds: string[]
+  watchedVideos: string[]
+  answers: Record<string, string>
+}
+
+function getLevelForXp(xp: number): PlayerLevel {
+  let current = LEVELS[0]
+  for (const lvl of LEVELS) {
+    if (xp >= lvl.minXp) {
+      current = lvl
+    }
+  }
+  return current
+}
+
+function loadSavedProgress(validIds: string[]): StoredProgress {
+  const empty: StoredProgress = {
+    completedIds: [],
+    watchedVideos: [],
+    answers: {},
+  }
+
+  if (typeof window === 'undefined') return empty
 
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
-    if (!raw) return []
+    if (!raw) return empty
 
     const parsed: unknown = JSON.parse(raw)
-    if (!Array.isArray(parsed)) return []
-
     const validSet = new Set(validIds)
-    return parsed.filter(
-      (item): item is string => typeof item === 'string' && validSet.has(item),
-    )
+
+    // Backward compatibility: previous version stored string[] directly
+    if (Array.isArray(parsed)) {
+      return {
+        completedIds: parsed.filter(
+          (item): item is string =>
+            typeof item === 'string' && validSet.has(item),
+        ),
+        watchedVideos: [],
+        answers: {},
+      }
+    }
+
+    if (parsed && typeof parsed === 'object') {
+      const obj = parsed as Record<string, unknown>
+
+      const completedIds = Array.isArray(obj.completedIds)
+        ? obj.completedIds.filter(
+            (item): item is string =>
+              typeof item === 'string' && validSet.has(item),
+          )
+        : []
+
+      const watchedVideos = Array.isArray(obj.watchedVideos)
+        ? obj.watchedVideos.filter(
+            (item): item is string => typeof item === 'string',
+          )
+        : []
+
+      const answers: Record<string, string> = {}
+      if (obj.answers && typeof obj.answers === 'object' && !Array.isArray(obj.answers)) {
+        for (const [key, value] of Object.entries(
+          obj.answers as Record<string, unknown>,
+        )) {
+          if (typeof value === 'string') {
+            answers[key] = value
+          }
+        }
+      }
+
+      return { completedIds, watchedVideos, answers }
+    }
+
+    return empty
   } catch {
-    return []
+    return empty
   }
 }
 
-export function useProgress(topicIds: string[]) {
-  const [completedIds, setCompletedIds] = useState<string[]>(() =>
-    loadSavedProgress(topicIds),
+export function useProgress(nodes: MissionNode[]) {
+  const validIds = useMemo(() => nodes.map((node) => node.id), [nodes])
+
+  const [progress, setProgress] = useState<StoredProgress>(() =>
+    loadSavedProgress(validIds),
   )
+
+  const { completedIds, watchedVideos, answers } = progress
 
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(completedIds))
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress))
     } catch {
       // Ignore storage quota or private mode errors
     }
-  }, [completedIds])
+  }, [progress])
 
   const isCompleted = useCallback(
     (id: string): boolean => completedIds.includes(id),
     [completedIds],
   )
 
-  const toggleTopic = useCallback(
+  const toggleMission = useCallback(
     (id: string): void => {
       const alreadyCompleted = completedIds.includes(id)
       const nextIds = alreadyCompleted
         ? completedIds.filter((item) => item !== id)
         : [...completedIds, id]
 
-      setCompletedIds(nextIds)
+      setProgress((prev) => ({
+        ...prev,
+        completedIds: nextIds,
+      }))
 
       if (!alreadyCompleted) {
-        if (topicIds.length > 0 && nextIds.length === topicIds.length) {
+        if (validIds.length > 0 && nextIds.length === validIds.length) {
           fireCompletionConfetti()
         } else {
           fireTopicConfetti()
         }
       }
     },
-    [completedIds, topicIds.length],
+    [completedIds, validIds.length],
+  )
+
+  const isVideoWatched = useCallback(
+    (videoId: string): boolean => watchedVideos.includes(videoId),
+    [watchedVideos],
+  )
+
+  const toggleVideoWatched = useCallback((videoId: string): void => {
+    setProgress((prev) => {
+      const exists = prev.watchedVideos.includes(videoId)
+      const nextWatched = exists
+        ? prev.watchedVideos.filter((id) => id !== videoId)
+        : [...prev.watchedVideos, videoId]
+      return {
+        ...prev,
+        watchedVideos: nextWatched,
+      }
+    })
+  }, [])
+
+  const saveAnswer = useCallback((nodeId: string, text: string): void => {
+    setProgress((prev) => ({
+      ...prev,
+      answers: {
+        ...prev.answers,
+        [nodeId]: text,
+      },
+    }))
+  }, [])
+
+  const getAnswer = useCallback(
+    (nodeId: string): string => answers[nodeId] ?? '',
+    [answers],
   )
 
   const resetProgress = useCallback((): void => {
-    setCompletedIds([])
+    setProgress({
+      completedIds: [],
+      watchedVideos: [],
+      answers: {},
+    })
     try {
       window.localStorage.removeItem(STORAGE_KEY)
     } catch {
@@ -69,18 +182,44 @@ export function useProgress(topicIds: string[]) {
     }
   }, [])
 
-  const totalCount = topicIds.length
+  const totalCount = nodes.length
   const completedCount = completedIds.length
   const percentage =
     totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0
 
+  const totalXp = useMemo(
+    () =>
+      nodes.reduce(
+        (sum, node) => (completedIds.includes(node.id) ? sum + node.xp : sum),
+        0,
+      ),
+    [nodes, completedIds],
+  )
+
+  const maxXp = useMemo(
+    () => nodes.reduce((sum, node) => sum + node.xp, 0),
+    [nodes],
+  )
+
+  const level = useMemo(() => getLevelForXp(totalXp), [totalXp])
+
   return {
     completedIds,
     isCompleted,
-    toggleTopic,
+    toggleMission,
+    toggleTopic: toggleMission,
+    watchedVideos,
+    isVideoWatched,
+    toggleVideoWatched,
+    answers,
+    saveAnswer,
+    getAnswer,
     completedCount,
     totalCount,
     percentage,
+    totalXp,
+    maxXp,
+    level,
     resetProgress,
   }
 }

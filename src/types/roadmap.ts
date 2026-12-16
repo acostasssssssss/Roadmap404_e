@@ -1,67 +1,67 @@
-export interface VideoResource {
+export interface MediaResource {
+  type: 'short' | 'video'
   title: string
+  youtubeId?: string
+  searchQuery: string
+  duration: string
+  tag: 'Short Visual' | 'Video Corto' | 'Guiado'
+}
+
+export interface SubmoduleVideo {
+  id: string
+  day: number
+  dayLabel: string
+  title: string
+  type: 'short' | 'video'
   youtubeId: string
   duration: string
-  tag: 'Visual' | 'Teórico-Práctico' | 'Guiado'
-  description: string
+  tag: 'Short Visual' | 'Video Corto' | 'Guiado'
 }
 
-export interface LanguageItem {
-  name: string
-  description: string
+export interface QuizQuestion {
+  question: string
+  options: string[]
+  correctIndex: number
+  feedback: string
 }
 
-export interface ToolItem {
-  name: string
-  description: string
-  iconUrl: string
-}
-
-export interface ProgramStep {
+export interface VisualHighlight {
   emoji: string
-  title: string
-  description: string
-  bgClass: string
+  label: string
+  caption: string
 }
 
-export interface RoadmapTopic {
+export interface MissionNode {
   id: string
-  stepNumber: string
-  badge: string
-  badgeClass: string
-  emoji: string
-  title: string
-  description: string
-  bullets?: string[]
-  languages?: LanguageItem[]
-  tools?: ToolItem[]
-  steps?: ProgramStep[]
-  miniChallenge: string
-  video: VideoResource
-  fullWidth?: boolean
-}
-
-export interface PurposeCard {
-  emoji: string
-  title: string
-  description: string
-}
-
-export interface ExampleCard {
-  title: string
-  description: string
-  imageUrl: string
-  imageAlt: string
-}
-
-export interface PythonStep {
   number: string
-  text: string
-  code?: string
+  phase: 1 | 2
+  title: string
+  subtitle: string
+  emoji: string
+  accentColor: string
+  imageUrl: string
+  highlights: VisualHighlight[]
+  miniChallenge: string
+  media: MediaResource
+  submodules?: SubmoduleVideo[]
+  quiz?: QuizQuestion[]
+  reflectionPrompt?: string
+  xp: number
+  coords: {
+    x: number
+    y: number
+  }
 }
 
 export interface MentorTip {
   emoji: string
   title: string
   description: string
+}
+
+export interface PlayerLevel {
+  number: number
+  title: string
+  emoji: string
+  minXp: number
 }
