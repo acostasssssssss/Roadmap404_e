@@ -18,6 +18,8 @@ export function App() {
     toggleMission,
     isVideoWatched,
     toggleVideoWatched,
+    isWeekCompleted,
+    toggleWeekCompleted,
     answers,
     saveAnswer,
     getAnswer,
@@ -49,12 +51,23 @@ export function App() {
   const answeredNodes = useMemo(
     () =>
       MISSION_NODES.filter((node) => {
-        const text = (answers[node.id] ?? '').trim()
+        const standardText = (answers[node.id] ?? '').trim()
+        const hasWeeklyActivity = Boolean(
+          node.weeklyAssessments?.some((a) => {
+            const key = `${node.id}-w${a.week}`
+            return (answers[key] ?? '').trim().length > 0 || isWeekCompleted(key)
+          }),
+        )
         const watchedCount =
           node.submodules?.filter((v) => isVideoWatched(v.id)).length ?? 0
-        return text.length > 0 || watchedCount > 0 || isCompleted(node.id)
+        return (
+          standardText.length > 0 ||
+          hasWeeklyActivity ||
+          watchedCount > 0 ||
+          isCompleted(node.id)
+        )
       }),
-    [answers, isVideoWatched, isCompleted],
+    [answers, isVideoWatched, isWeekCompleted, isCompleted],
   )
 
   return (
@@ -111,7 +124,9 @@ export function App() {
         onToggleComplete={toggleMission}
         isVideoWatched={isVideoWatched}
         onToggleVideoWatched={toggleVideoWatched}
-        answer={selectedNode ? getAnswer(selectedNode.id) : ''}
+        isWeekCompleted={isWeekCompleted}
+        onToggleWeekCompleted={toggleWeekCompleted}
+        getAnswer={getAnswer}
         onSaveAnswer={saveAnswer}
       />
 
@@ -242,6 +257,7 @@ export function App() {
                         node.submodules?.filter((v) => isVideoWatched(v.id))
                           .length ?? 0
                       const done = isCompleted(node.id)
+                      const hasWeekly = Boolean(node.weeklyAssessments?.length)
 
                       return (
                         <div
@@ -273,7 +289,48 @@ export function App() {
                             </p>
                           )}
 
-                          {written ? (
+                          {hasWeekly && node.weeklyAssessments ? (
+                            <div className="mt-2.5 space-y-2">
+                              {node.weeklyAssessments.map((assessment) => {
+                                const weekKey = `${node.id}-w${assessment.week}`
+                                const weekText = (answers[weekKey] ?? '').trim()
+                                const weekDone = isWeekCompleted(weekKey)
+
+                                if (!weekText && !weekDone) return null
+
+                                return (
+                                  <div
+                                    key={weekKey}
+                                    className="rounded-xl border border-white/10 bg-[#0B1020]/80 p-3"
+                                  >
+                                    <div className="flex items-center justify-between gap-2">
+                                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-violet-300">
+                                        Semana {assessment.week}
+                                      </span>
+                                      {weekDone && (
+                                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-300">
+                                          <Check
+                                            className="h-3 w-3 stroke-[3]"
+                                            aria-hidden="true"
+                                          />
+                                          Evaluada
+                                        </span>
+                                      )}
+                                    </div>
+                                    {weekText ? (
+                                      <p className="mt-1 text-xs leading-5 text-slate-200">
+                                        &ldquo;{weekText}&rdquo;
+                                      </p>
+                                    ) : (
+                                      <p className="mt-1 text-[11px] italic text-slate-400">
+                                        Sin respuesta escrita todavía.
+                                      </p>
+                                    )}
+                                  </div>
+                                )
+                              })}
+                            </div>
+                          ) : written ? (
                             <div className="mt-2.5 rounded-xl border border-white/10 bg-[#0B1020]/80 p-3 text-xs leading-5 text-slate-200">
                               &ldquo;{written}&rdquo;
                             </div>

@@ -7,8 +7,12 @@ export interface MediaResource {
   tag: 'Short Visual' | 'Video Corto' | 'Guiado'
 }
 
+export type ActionMode = 'watch' | 'code' | 'play'
+
 export interface SubmoduleVideo {
   id: string
+  week?: number
+  weekLabel?: string
   day: number
   dayLabel: string
   title: string
@@ -16,6 +20,8 @@ export interface SubmoduleVideo {
   youtubeId: string
   duration: string
   tag: 'Short Visual' | 'Video Corto' | 'Guiado'
+  actionMode?: ActionMode
+  tipNote?: string
 }
 
 export interface QuizQuestion {
@@ -23,6 +29,13 @@ export interface QuizQuestion {
   options: string[]
   correctIndex: number
   feedback: string
+}
+
+export interface WeeklyAssessment {
+  week: number
+  weekLabel: string
+  quiz: QuizQuestion[]
+  reflectionPrompt: string
 }
 
 export interface VisualHighlight {
@@ -46,6 +59,7 @@ export interface MissionNode {
   submodules?: SubmoduleVideo[]
   quiz?: QuizQuestion[]
   reflectionPrompt?: string
+  weeklyAssessments?: WeeklyAssessment[]
   xp: number
   coords: {
     x: number

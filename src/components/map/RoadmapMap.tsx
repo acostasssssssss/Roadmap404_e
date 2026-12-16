@@ -14,8 +14,8 @@ interface Point {
   y: number
 }
 
-const START_PORTAL: Point = { x: 7, y: 24 }
-const BOSS_PORTAL: Point = { x: 9, y: 68 }
+const START_PORTAL: Point = { x: 8, y: 17 }
+const BOSS_PORTAL: Point = { x: 90, y: 73 }
 
 /**
  * Generates a smooth cubic Bézier SVG path (Catmull-Rom spline)
@@ -91,7 +91,7 @@ export function RoadmapMap({
           DESKTOP: 2.5D Curved Mission Map (md+)
          ======================================================= */}
       <div className="relative hidden md:block">
-        <div className="relative mx-auto aspect-[16/10] min-h-[620px] w-full overflow-visible rounded-[2.25rem] border border-white/10 bg-[#0F172A]/55 shadow-[0_30px_90px_rgba(0,0,0,0.55)] backdrop-blur-md">
+        <div className="relative mx-auto aspect-[16/10] min-h-[700px] w-full overflow-visible rounded-[2.25rem] border border-white/10 bg-[#0F172A]/55 shadow-[0_30px_90px_rgba(0,0,0,0.55)] backdrop-blur-md">
           {/* Subtle inner ambient glow */}
           <div
             aria-hidden="true"
@@ -103,12 +103,12 @@ export function RoadmapMap({
           </div>
 
           {/* Floating World Labels */}
-          <div className="pointer-events-none absolute left-6 top-5 z-10 inline-flex items-center gap-2 rounded-full border border-violet/35 bg-violet/15 px-4 py-1.5 text-xs font-bold tracking-wide text-violet-200 backdrop-blur-md">
+          <div className="pointer-events-none absolute left-6 top-3 z-10 inline-flex items-center gap-2 rounded-full border border-violet/35 bg-violet/15 px-4 py-1.5 text-xs font-bold tracking-wide text-violet-200 backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5 text-violet-300" aria-hidden="true" />
             MUNDO 1 · FUNDAMENTOS Y PYTHON
           </div>
 
-          <div className="pointer-events-none absolute bottom-5 right-6 z-10 inline-flex items-center gap-2 rounded-full border border-sky/35 bg-sky/15 px-4 py-1.5 text-xs font-bold tracking-wide text-sky-200 backdrop-blur-md">
+          <div className="pointer-events-none absolute left-6 top-[57%] z-10 inline-flex items-center gap-2 rounded-full border border-sky/35 bg-sky/15 px-4 py-1.5 text-xs font-bold tracking-wide text-sky-200 backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5 text-sky-300" aria-hidden="true" />
             MUNDO 2 · ERA MODERNA E IA
           </div>

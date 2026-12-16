@@ -7,13 +7,14 @@ const STORAGE_KEY = 'rutacode-v2-progress'
 const LEVELS: PlayerLevel[] = [
   { number: 1, title: 'Explorador', emoji: '🧭', minXp: 0 },
   { number: 2, title: 'Constructor', emoji: '🛠️', minXp: 300 },
-  { number: 3, title: 'Coder Python', emoji: '🐍', minXp: 600 },
-  { number: 4, title: 'Creador IA', emoji: '🤖', minXp: 950 },
+  { number: 3, title: 'Coder Python', emoji: '🐍', minXp: 650 },
+  { number: 4, title: 'Creador IA', emoji: '🤖', minXp: 1100 },
 ]
 
 interface StoredProgress {
   completedIds: string[]
   watchedVideos: string[]
+  completedWeeks: string[]
   answers: Record<string, string>
 }
 
@@ -31,6 +32,7 @@ function loadSavedProgress(validIds: string[]): StoredProgress {
   const empty: StoredProgress = {
     completedIds: [],
     watchedVideos: [],
+    completedWeeks: [],
     answers: {},
   }
 
@@ -43,7 +45,7 @@ function loadSavedProgress(validIds: string[]): StoredProgress {
     const parsed: unknown = JSON.parse(raw)
     const validSet = new Set(validIds)
 
-    // Backward compatibility: previous version stored string[] directly
+    // Backward compatibility: older versions stored string[] directly
     if (Array.isArray(parsed)) {
       return {
         completedIds: parsed.filter(
@@ -51,6 +53,7 @@ function loadSavedProgress(validIds: string[]): StoredProgress {
             typeof item === 'string' && validSet.has(item),
         ),
         watchedVideos: [],
+        completedWeeks: [],
         answers: {},
       }
     }
@@ -71,8 +74,18 @@ function loadSavedProgress(validIds: string[]): StoredProgress {
           )
         : []
 
+      const completedWeeks = Array.isArray(obj.completedWeeks)
+        ? obj.completedWeeks.filter(
+            (item): item is string => typeof item === 'string',
+          )
+        : []
+
       const answers: Record<string, string> = {}
-      if (obj.answers && typeof obj.answers === 'object' && !Array.isArray(obj.answers)) {
+      if (
+        obj.answers &&
+        typeof obj.answers === 'object' &&
+        !Array.isArray(obj.answers)
+      ) {
         for (const [key, value] of Object.entries(
           obj.answers as Record<string, unknown>,
         )) {
@@ -82,7 +95,7 @@ function loadSavedProgress(validIds: string[]): StoredProgress {
         }
       }
 
-      return { completedIds, watchedVideos, answers }
+      return { completedIds, watchedVideos, completedWeeks, answers }
     }
 
     return empty
@@ -98,7 +111,7 @@ export function useProgress(nodes: MissionNode[]) {
     loadSavedProgress(validIds),
   )
 
-  const { completedIds, watchedVideos, answers } = progress
+  const { completedIds, watchedVideos, completedWeeks, answers } = progress
 
   useEffect(() => {
     try {
@@ -154,18 +167,40 @@ export function useProgress(nodes: MissionNode[]) {
     })
   }, [])
 
-  const saveAnswer = useCallback((nodeId: string, text: string): void => {
+  const isWeekCompleted = useCallback(
+    (weekKey: string): boolean => completedWeeks.includes(weekKey),
+    [completedWeeks],
+  )
+
+  const toggleWeekCompleted = useCallback(
+    (weekKey: string): void => {
+      const alreadyDone = completedWeeks.includes(weekKey)
+      setProgress((prev) => ({
+        ...prev,
+        completedWeeks: alreadyDone
+          ? prev.completedWeeks.filter((key) => key !== weekKey)
+          : [...prev.completedWeeks, weekKey],
+      }))
+
+      if (!alreadyDone) {
+        fireTopicConfetti()
+      }
+    },
+    [completedWeeks],
+  )
+
+  const saveAnswer = useCallback((key: string, text: string): void => {
     setProgress((prev) => ({
       ...prev,
       answers: {
         ...prev.answers,
-        [nodeId]: text,
+        [key]: text,
       },
     }))
   }, [])
 
   const getAnswer = useCallback(
-    (nodeId: string): string => answers[nodeId] ?? '',
+    (key: string): string => answers[key] ?? '',
     [answers],
   )
 
@@ -173,6 +208,7 @@ export function useProgress(nodes: MissionNode[]) {
     setProgress({
       completedIds: [],
       watchedVideos: [],
+      completedWeeks: [],
       answers: {},
     })
     try {
@@ -211,6 +247,9 @@ export function useProgress(nodes: MissionNode[]) {
     watchedVideos,
     isVideoWatched,
     toggleVideoWatched,
+    completedWeeks,
+    isWeekCompleted,
+    toggleWeekCompleted,
     answers,
     saveAnswer,
     getAnswer,
