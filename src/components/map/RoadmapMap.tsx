@@ -7,6 +7,7 @@ interface RoadmapMapProps {
   nodes: MissionNode[]
   completedIds: string[]
   onSelectNode: (node: MissionNode) => void
+  onSelectFinalBoss: () => void
 }
 
 interface Point {
@@ -47,6 +48,7 @@ export function RoadmapMap({
   nodes,
   completedIds,
   onSelectNode,
+  onSelectFinalBoss,
 }: RoadmapMapProps) {
   const completedSet = useMemo(() => new Set(completedIds), [completedIds])
 
@@ -300,31 +302,44 @@ export function RoadmapMap({
             )
           })}
 
-          {/* Final Boss Portal: Jefe Final 🏆 */}
+          {/* Final Boss Portal: Jefe Final 🏆 (interactive button) */}
           <div
             style={{ left: `${BOSS_PORTAL.x}%`, top: `${BOSS_PORTAL.y}%` }}
             className="absolute z-20 -translate-x-1/2 -translate-y-1/2"
           >
-            <div className="flex flex-col items-center">
+            <motion.button
+              type="button"
+              onClick={onSelectFinalBoss}
+              whileHover={{ scale: 1.12, y: -4 }}
+              whileTap={{ scale: 0.96 }}
+              aria-label="Abrir Portal Jefe Final"
+              className="group relative flex cursor-pointer flex-col items-center focus:outline-none"
+            >
+              {allCompleted && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 h-16 w-16 animate-ping rounded-2xl bg-amber-400/35"
+                />
+              )}
               <div
-                className={`grid h-16 w-16 place-items-center rounded-2xl border-2 text-2xl transition ${
+                className={`relative grid h-16 w-16 place-items-center rounded-2xl border-2 text-2xl transition duration-300 ${
                   allCompleted
-                    ? 'border-amber-300 bg-gradient-to-b from-amber-400 to-amber-600 text-ink shadow-[0_0_36px_rgba(251,191,36,0.65)]'
-                    : 'border-amber-300/40 bg-slate-900/90 text-amber-300 shadow-[0_10px_25px_rgba(0,0,0,0.45)]'
+                    ? 'border-amber-200 bg-gradient-to-b from-amber-300 to-amber-500 text-ink shadow-[0_8px_0_rgba(180,83,9,0.9),0_0_42px_rgba(251,191,36,0.75)]'
+                    : 'border-amber-300/55 bg-gradient-to-b from-slate-800 to-slate-950 text-amber-300 shadow-[0_7px_0_rgba(15,23,42,0.95),0_12px_28px_rgba(251,191,36,0.22)] group-hover:border-amber-300 group-hover:shadow-[0_7px_0_rgba(15,23,42,0.95),0_0_32px_rgba(251,191,36,0.5)]'
                 }`}
               >
                 <Trophy className="h-7 w-7" aria-hidden="true" />
               </div>
               <span
-                className={`mt-2 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[11px] font-bold shadow ${
+                className={`mt-2.5 whitespace-nowrap rounded-full border px-3 py-0.5 text-[11px] font-bold shadow transition ${
                   allCompleted
-                    ? 'border-amber-300 bg-amber-400/20 text-amber-200'
-                    : 'border-white/15 bg-ink/90 text-amber-200/80'
+                    ? 'border-amber-300 bg-amber-400/25 text-amber-200'
+                    : 'border-amber-300/30 bg-ink/90 text-amber-200 group-hover:border-amber-300/70'
                 }`}
               >
                 Jefe Final 🏆
               </span>
-            </div>
+            </motion.button>
           </div>
         </div>
       </div>
@@ -384,17 +399,20 @@ export function RoadmapMap({
             />
           ))}
 
-          {/* Final Boss Portal */}
-          <div
-            className={`mt-2 inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-bold shadow-lg ${
+          {/* Final Boss Portal (mobile button) */}
+          <motion.button
+            type="button"
+            whileTap={{ scale: 0.96 }}
+            onClick={onSelectFinalBoss}
+            className={`mt-2 inline-flex cursor-pointer items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-bold shadow-lg transition ${
               allCompleted
-                ? 'border-amber-300 bg-amber-400/20 text-amber-200'
-                : 'border-amber-300/35 bg-slate-900/90 text-amber-200/80'
+                ? 'border-amber-300 bg-amber-400/25 text-amber-200 shadow-[0_0_24px_rgba(251,191,36,0.45)]'
+                : 'border-amber-300/45 bg-slate-900/90 text-amber-200 hover:border-amber-300'
             }`}
           >
             <Trophy className="h-4 w-4" aria-hidden="true" />
             Jefe Final 🏆
-          </div>
+          </motion.button>
         </div>
       </div>
     </section>

@@ -1329,20 +1329,154 @@ export const MISSION_NODES: MissionNode[] = [
     imageUrl:
       'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80',
     highlights: [
-      { emoji: '📐', label: 'Reglas fijas', caption: 'Sigue solo lo que programaste.' },
-      { emoji: '🧩', label: 'Patrones', caption: 'La IA aprende viendo miles de ejemplos.' },
-      { emoji: '🎯', label: 'Predicción', caption: 'Adivina la mejor respuesta posible.' },
+      {
+        emoji: '🧠',
+        label: 'Aprende con ejemplos',
+        caption: 'No sigue solo reglas fijas.',
+      },
+      {
+        emoji: '📊',
+        label: 'Machine Learning',
+        caption: 'Detecta patrones en millones de datos.',
+      },
+      {
+        emoji: '🕸️',
+        label: 'Deep Learning',
+        caption: 'Redes neuronales inspiradas en el cerebro.',
+      },
     ],
     miniChallenge:
       'Explica en una frase la diferencia entre una calculadora y una IA.',
     media: {
       type: 'video',
-      title: '¿Cómo funciona la IA? Explicado fácil',
-      youtubeId: 'hhOFqA1fhHU',
+      title: '¿Cómo aprende la Inteligencia Artificial? Explicado en 2 min',
+      youtubeId: 'MZY-nw_uwbA',
       searchQuery: 'como funciona la inteligencia artificial explicado para niños',
-      duration: '~5 min',
+      duration: '~2 min',
       tag: 'Video Corto',
     },
+    submodules: [
+      {
+        id: 'm9-v1',
+        week: 1,
+        weekLabel: 'Semana 1 · ¿Qué es la IA y cómo aprende?',
+        day: 1,
+        dayLabel: 'Día 1',
+        title: '¿Cómo aprende la Inteligencia Artificial? Explicado en 2 min',
+        type: 'video',
+        youtubeId: 'MZY-nw_uwbA',
+        duration: '~2 min',
+        tag: 'Video Corto',
+        actionMode: 'watch',
+      },
+      {
+        id: 'm9-v2',
+        week: 1,
+        weekLabel: 'Semana 1 · ¿Qué es la IA y cómo aprende?',
+        day: 2,
+        dayLabel: 'Día 2',
+        title: '¿Qué es la Inteligencia Artificial y dónde la usamos?',
+        type: 'video',
+        youtubeId: 'UKncFg0PyEk',
+        duration: '~3 min',
+        tag: 'Video Corto',
+        actionMode: 'watch',
+      },
+      {
+        id: 'm9-v3',
+        week: 2,
+        weekLabel: 'Semana 2 · Machine Learning y Deep Learning',
+        day: 1,
+        dayLabel: 'Día 1',
+        title: '¿Qué es el Machine Learning y Deep Learning?',
+        type: 'short',
+        youtubeId: 'uBLdIrvIzIc',
+        duration: '1 min',
+        tag: 'Short Visual',
+        actionMode: 'watch',
+      },
+      {
+        id: 'm9-v4',
+        week: 2,
+        weekLabel: 'Semana 2 · Machine Learning y Deep Learning',
+        day: 2,
+        dayLabel: 'Día 2',
+        title: 'Diferencias entre IA, Machine Learning y Deep Learning',
+        type: 'video',
+        youtubeId: '6kDGzmyLDsA',
+        duration: '~8 min',
+        tag: 'Video Corto',
+        actionMode: 'watch',
+        tipNote:
+          'No hace falta memorizar nombres raros: enfócate en entender que la IA aprende viendo patrones.',
+      },
+    ],
+    weeklyAssessments: [
+      {
+        week: 1,
+        weekLabel: 'Semana 1 · ¿Qué es la IA y cómo aprende?',
+        quiz: [
+          {
+            question:
+              '¿Cuál es la gran diferencia entre un programa normal (como Scratch o una calculadora) y una IA moderna?',
+            options: [
+              'La IA aprende patrones a partir de muchos ejemplos en lugar de seguir solo reglas fijas',
+              'La IA funciona sin electricidad ni computador',
+              'Un programa normal no usa código y la IA sí',
+            ],
+            correctIndex: 0,
+            feedback:
+              '¡Exacto! Mientras un programa clásico sigue reglas exactas paso a paso, una IA aprende patrones analizando montones de ejemplos.',
+          },
+          {
+            question:
+              '¿Dónde usamos Inteligencia Artificial sin darnos cuenta todos los días?',
+            options: [
+              'En un cuaderno de papel y un lápiz',
+              'En recomendaciones de YouTube/Netflix, asistentes de voz y traductores',
+              'En una regla de plástico',
+            ],
+            correctIndex: 1,
+            feedback:
+              '¡Muy bien! Muchas apps que usas a diario usan IA para recomendar videos, traducir idiomas o entender tu voz.',
+          },
+        ],
+        reflectionPrompt:
+          'Si pudieras entrenar una IA desde cero con fotos o ejemplos, ¿qué te gustaría enseñarle a reconocer o hacer?',
+      },
+      {
+        week: 2,
+        weekLabel: 'Semana 2 · Machine Learning y Deep Learning',
+        quiz: [
+          {
+            question:
+              '¿Qué hace el Machine Learning (aprendizaje automático) para reconocer un gato en una foto?',
+            options: [
+              'Analiza miles o millones de fotos de gatos para aprender sus patrones',
+              'Le pregunta por teléfono a una persona cada vez',
+              'Dibuja un gato desde cero con Paint',
+            ],
+            correctIndex: 0,
+            feedback:
+              '¡Correcto! El Machine Learning detecta rasgos repetidos (orejas, bigotes, formas) a partir de miles de ejemplos.',
+          },
+          {
+            question:
+              '¿Por qué el Deep Learning usa el concepto de "redes neuronales"?',
+            options: [
+              'Porque conecta cables físicos al cerebro humano',
+              'Porque se inspira en cómo se conectan las neuronas en capas para aprender patrones más complejos',
+              'Porque solo funciona de noche',
+            ],
+            correctIndex: 1,
+            feedback:
+              '¡Genial! Las redes neuronales artificiales organizan muchas capas matemáticas inspiradas en el cerebro para entender imágenes, voz y texto.',
+          },
+        ],
+        reflectionPrompt:
+          'Explica con tus propias palabras (como si se lo contaras a un amigo) qué diferencia hay entre programar con reglas exactas en Python y entrenar una IA con ejemplos.',
+      },
+    ],
     xp: 120,
     coords: { x: 15, y: 72 },
   },
@@ -1357,20 +1491,154 @@ export const MISSION_NODES: MissionNode[] = [
     imageUrl:
       'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=900&q=80',
     highlights: [
-      { emoji: '🎭', label: 'Da contexto', caption: 'Dile qué rol tomar y tu nivel.' },
-      { emoji: '❓', label: 'Pide pistas', caption: 'Mejor que te guíe a que te copie.' },
-      { emoji: '🔁', label: 'Mejora', caption: 'Ajusta tu pregunta hasta lograr claridad.' },
+      {
+        emoji: '🎯',
+        label: 'Contexto y Rol',
+        caption: 'Dile a la IA quién es y qué necesitas.',
+      },
+      {
+        emoji: '🧩',
+        label: 'Pide paso a paso',
+        caption: 'Instrucciones claras = mejores respuestas.',
+      },
+      {
+        emoji: '📚',
+        label: 'Tutor, no trampa',
+        caption: 'Úsala para entender, no solo para copiar.',
+      },
     ],
     miniChallenge:
       'Pídele a una IA que te explique qué es una variable usando fútbol o videojuegos.',
     media: {
       type: 'short',
-      title: 'Cómo hacer buenos prompts para aprender',
-      youtubeId: '3tfbX85zoSQ',
+      title: 'Así se crea un prompt perfecto',
+      youtubeId: 'zUi-bFM_WXw',
       searchQuery: 'como escribir buenos prompts para estudiar inteligencia artificial',
       duration: '1 min',
       tag: 'Short Visual',
     },
+    submodules: [
+      {
+        id: 'm10-v1',
+        week: 1,
+        weekLabel: 'Semana 1 · La fórmula del buen Prompt',
+        day: 1,
+        dayLabel: 'Día 1',
+        title: 'Así se crea un prompt perfecto',
+        type: 'short',
+        youtubeId: 'zUi-bFM_WXw',
+        duration: '1 min',
+        tag: 'Short Visual',
+        actionMode: 'watch',
+      },
+      {
+        id: 'm10-v2',
+        week: 1,
+        weekLabel: 'Semana 1 · La fórmula del buen Prompt',
+        day: 2,
+        dayLabel: 'Día 2',
+        title: '¿Cómo hacer el prompt perfecto? (Guía rápida)',
+        type: 'short',
+        youtubeId: 'Injke7IghMg',
+        duration: '1 min',
+        tag: 'Short Visual',
+        actionMode: 'play',
+        tipNote:
+          'Prueba escribir un prompt malo (muy corto) y luego mejóralo dando contexto y rol para comparar las respuestas.',
+      },
+      {
+        id: 'm10-v3',
+        week: 2,
+        weekLabel: 'Semana 2 · La IA como tu tutor personal',
+        day: 1,
+        dayLabel: 'Día 1',
+        title: 'El secreto para mejorar cualquier prompt',
+        type: 'short',
+        youtubeId: '7bCjWGZAIkI',
+        duration: '30 s',
+        tag: 'Short Visual',
+        actionMode: 'watch',
+      },
+      {
+        id: 'm10-v4',
+        week: 2,
+        weekLabel: 'Semana 2 · La IA como tu tutor personal',
+        day: 2,
+        dayLabel: 'Día 2',
+        title: '7 formas de estudiar mejor con IA sin hacer trampa',
+        type: 'short',
+        youtubeId: 'sjkapS1FexQ',
+        duration: '~2 min',
+        tag: 'Short Visual',
+        actionMode: 'play',
+        tipNote:
+          'Pídele a una IA que te explique un tema de Python o del colegio con ejemplos de videojuegos y te haga 3 preguntas.',
+      },
+    ],
+    weeklyAssessments: [
+      {
+        week: 1,
+        weekLabel: 'Semana 1 · La fórmula del buen Prompt',
+        quiz: [
+          {
+            question: '¿Qué es un "prompt" en Inteligencia Artificial?',
+            options: [
+              'La instrucción o pregunta que le escribes a la IA para guiar su respuesta',
+              'Un virus de computadora',
+              'El botón de encendido del monitor',
+            ],
+            correctIndex: 0,
+            feedback:
+              '¡Exacto! El prompt es el mensaje que le das a la IA: cuanto más claro sea, mucho mejor será el resultado.',
+          },
+          {
+            question: '¿Qué suele mejorar más la respuesta de una IA?',
+            options: [
+              'Escribir solo una palabra suelta sin explicar nada',
+              'Darle contexto claro, un rol y decirle en qué formato quieres la respuesta',
+              'Escribir todo en mayúsculas sin espacios',
+            ],
+            correctIndex: 1,
+            feedback:
+              '¡Muy bien! Decirle quién es (rol), para quién explica (contexto) y cómo lo quieres (formato) transforma la calidad de la respuesta.',
+          },
+        ],
+        reflectionPrompt:
+          'Escribe aquí el mejor prompt que hayas inventado esta semana (incluyendo rol + tema + ejemplo que le pediste) y cuéntame si la IA te respondió mejor que con una pregunta corta.',
+      },
+      {
+        week: 2,
+        weekLabel: 'Semana 2 · La IA como tu tutor personal',
+        quiz: [
+          {
+            question:
+              '¿Cuál es la forma más inteligente de usar una IA para estudiar programación o tareas?',
+            options: [
+              'Pedirle que te explique paso a paso, te dé pistas y te haga preguntas de práctica',
+              'Copiar y pegar todo sin leerlo ni entenderlo',
+              'No hacerle ninguna pregunta nunca',
+            ],
+            correctIndex: 0,
+            feedback:
+              '¡Correcto! Cuando la usas como tutor que te reta con pistas y preguntas, aprendes el doble de rápido.',
+          },
+          {
+            question:
+              'Si la primera respuesta de la IA es muy complicada o aburrida, ¿qué deberías hacer?',
+            options: [
+              'Cerrar la página y rendirte',
+              'Responderle pidiendo que la simplifique o use ejemplos que te gusten, como videojuegos o fútbol',
+              'Repetir exactamente el mismo mensaje sin cambiar nada',
+            ],
+            correctIndex: 1,
+            feedback:
+              '¡Excelente! Conversar con la IA y pedirle que ajuste el nivel o los ejemplos es parte del superpoder del prompting.',
+          },
+        ],
+        reflectionPrompt:
+          'Usa una IA como tutor para repasar algo de Python (por ejemplo listas o bucles) pidiéndole 3 preguntas tipo quiz. Cuéntame aquí qué le pediste y qué aprendiste nuevo.',
+      },
+    ],
     xp: 130,
     coords: { x: 34, y: 81 },
   },
@@ -1385,20 +1653,156 @@ export const MISSION_NODES: MissionNode[] = [
     imageUrl:
       'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=900&q=80',
     highlights: [
-      { emoji: '🖼️', label: 'Arte y audio', caption: 'Genera sprites, fondos y efectos.' },
-      { emoji: '🧑‍✈️', label: 'Copiloto', caption: 'Te sugiere código y encuentra bugs.' },
-      { emoji: '🚀', label: 'Tu sello', caption: 'Tú diriges la idea y decides.' },
+      {
+        emoji: '🧭',
+        label: 'Mapa de modelos',
+        caption: 'Gemini, Claude, ChatGPT y para qué sirve cada uno.',
+      },
+      {
+        emoji: '🎨',
+        label: 'Arte y Música',
+        caption: 'Crea visuales y canciones con tus ideas.',
+      },
+      {
+        emoji: '🤖',
+        label: 'Copiloto y Agentes',
+        caption: 'Programa y automatiza entendiendo cada paso.',
+      },
     ],
     miniChallenge:
       'Imagina un minijuego y diseña su personaje principal con ayuda de IA.',
     media: {
-      type: 'short',
-      title: 'Crea proyectos con IA como copiloto',
-      youtubeId: 'Pwwxhsjlyqw',
+      type: 'video',
+      title: 'Todos los modelos de IA explicados (Gemini, Claude, ChatGPT y más)',
+      youtubeId: 'TS0_V5LcUWk',
       searchQuery: 'crear videojuegos y codigo con inteligencia artificial para principiantes',
-      duration: '1 min',
-      tag: 'Short Visual',
+      duration: '~18 min',
+      tag: 'Video Corto',
     },
+    submodules: [
+      {
+        id: 'm11-v1',
+        week: 1,
+        weekLabel: 'Semana 1 · Modelos de IA y Creatividad',
+        day: 1,
+        dayLabel: 'Día 1',
+        title:
+          'Todos los modelos de IA explicados (Gemini, Claude, ChatGPT y más)',
+        type: 'video',
+        youtubeId: 'TS0_V5LcUWk',
+        duration: '~18 min',
+        tag: 'Video Corto',
+        actionMode: 'watch',
+        tipNote:
+          'Video clave: como dura 18 min, míralo en dos partes. Hoy conoce ChatGPT, Gemini y Claude; mañana imágenes, música y agentes.',
+      },
+      {
+        id: 'm11-v2',
+        week: 1,
+        weekLabel: 'Semana 1 · Modelos de IA y Creatividad',
+        day: 2,
+        dayLabel: 'Día 2',
+        title: 'Crea canciones con IA en segundos (Suno)',
+        type: 'short',
+        youtubeId: 'aKt1aoLeufA',
+        duration: '59 s',
+        tag: 'Short Visual',
+        actionMode: 'play',
+      },
+      {
+        id: 'm11-v3',
+        week: 2,
+        weekLabel: 'Semana 2 · Agentes y Programar con Copiloto',
+        day: 1,
+        dayLabel: 'Día 1',
+        title: '¿Qué es un Agente de IA? Explicado fácil',
+        type: 'video',
+        youtubeId: 'V8Wb3aijSdc',
+        duration: '~5 min',
+        tag: 'Video Corto',
+        actionMode: 'watch',
+      },
+      {
+        id: 'm11-v4',
+        week: 2,
+        weekLabel: 'Semana 2 · Agentes y Programar con Copiloto',
+        day: 2,
+        dayLabel: 'Día 2',
+        title: '¿Cómo programar con IA en 2026?',
+        type: 'short',
+        youtubeId: 'o2KIVzQW448',
+        duration: '34 s',
+        tag: 'Short Visual',
+        actionMode: 'play',
+        tipNote:
+          'Pídele a Gemini o Claude que te sugiera una mejora para tu calculadora en Python, pero lee y entiende cada línea antes de usarla.',
+      },
+    ],
+    weeklyAssessments: [
+      {
+        week: 1,
+        weekLabel: 'Semana 1 · Modelos de IA y Creatividad',
+        quiz: [
+          {
+            question:
+              '¿Por qué existen distintos modelos de IA como Gemini, Claude, ChatGPT o Suno?',
+            options: [
+              'Porque cada uno se especializa en distintas tareas: código, investigación, imágenes, música o uso cotidiano',
+              'Porque todos hacen exactamente lo mismo sin ninguna diferencia',
+              'Porque solo funciona uno distinto cada día de la semana',
+            ],
+            correctIndex: 0,
+            feedback:
+              '¡Exacto! Así como tienes distintas herramientas en un taller, cada modelo brilla más en ciertos tipos de tareas.',
+          },
+          {
+            question: '¿Qué significa usar una IA como herramienta creativa?',
+            options: [
+              'Dejar de pensar ideas propias para siempre',
+              'Combinar tus propias ideas y prompts con la IA para crear imágenes, música o prototipos',
+              'Usarla únicamente para sumar 2 + 2',
+            ],
+            correctIndex: 1,
+            feedback:
+              '¡Muy bien! Tú eres el director creativo: la IA te ayuda a dar vida a tus ideas mucho más rápido.',
+          },
+        ],
+        reflectionPrompt:
+          'De todos los modelos que viste (Gemini, Claude, ChatGPT, generadores de imágenes o música), ¿cuál te llamó más la atención y para qué proyecto lo usarías?',
+      },
+      {
+        week: 2,
+        weekLabel: 'Semana 2 · Agentes y Programar con Copiloto',
+        quiz: [
+          {
+            question:
+              '¿En qué se diferencia un Agente de IA de un chat normal?',
+            options: [
+              'El agente no solo responde texto: puede usar herramientas y ejecutar pasos para completar una tarea',
+              'El agente solo puede responder con emojis',
+              'El agente no necesita internet ni computadora',
+            ],
+            correctIndex: 0,
+            feedback:
+              '¡Correcto! Un agente planifica pasos, usa herramientas y trabaja de forma más autónoma para ayudarte a cumplir un objetivo.',
+          },
+          {
+            question:
+              'Al programar en Python con ayuda de un copiloto de IA, ¿qué es lo más importante?',
+            options: [
+              'Copiar y pegar sin leer nunca lo que escribió',
+              'Entender el código que genera y probarlo tú mismo para aprender y corregir errores',
+              'Borrar tus archivos cada vez que algo falla',
+            ],
+            correctIndex: 1,
+            feedback:
+              '¡Excelente! Si entiendes cada línea y la pruebas en VS Code, la IA te vuelve un programador mucho más fuerte.',
+          },
+        ],
+        reflectionPrompt:
+          'Pídele a una IA una idea para agregarle una función nueva a tu calculadora o a un mini-juego en Python. Cuéntame aquí qué te propuso y si lograste entender cómo funciona.',
+      },
+    ],
     xp: 150,
     coords: { x: 53, y: 73 },
   },
@@ -1413,20 +1817,154 @@ export const MISSION_NODES: MissionNode[] = [
     imageUrl:
       'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=80',
     highlights: [
-      { emoji: '🔍', label: 'Verifica siempre', caption: 'La IA a veces inventa datos.' },
-      { emoji: '🔒', label: 'Privacidad', caption: 'Nunca compartas datos personales reales.' },
-      { emoji: '⭐', label: 'Pensar propio', caption: 'Tu criterio vale más que cualquier chat.' },
+      {
+        emoji: '🧐',
+        label: 'Verifica siempre',
+        caption: 'La IA puede "alucinar" e inventar datos seguros.',
+      },
+      {
+        emoji: '🔍',
+        label: 'Detecta Fakes',
+        caption: 'Revisa detalles, fuentes y señales en videos/audios.',
+      },
+      {
+        emoji: '🛡️',
+        label: 'Cuida tu privacidad',
+        caption: 'Nunca compartas contraseñas ni datos personales.',
+      },
     ],
     miniChallenge:
       'Lista 3 datos personales que jamás deberías escribir en un chat de IA.',
     media: {
       type: 'video',
-      title: 'Seguridad y criterio en la era de la IA',
+      title: 'Uso responsable de la Inteligencia Artificial',
       youtubeId: 'yq_9LGdveVA',
       searchQuery: 'pensamiento critico y privacidad con inteligencia artificial para jovenes',
-      duration: '~4 min',
+      duration: '~5 min',
       tag: 'Video Corto',
     },
+    submodules: [
+      {
+        id: 'm12-v1',
+        week: 1,
+        weekLabel: 'Semana 1 · Alucinaciones y Pensamiento Crítico',
+        day: 1,
+        dayLabel: 'Día 1',
+        title: '¿Qué es una alucinación de la IA? Explicado fácil',
+        type: 'short',
+        youtubeId: 'vVOI5sNnhXQ',
+        duration: '54 s',
+        tag: 'Short Visual',
+        actionMode: 'watch',
+      },
+      {
+        id: 'm12-v2',
+        week: 1,
+        weekLabel: 'Semana 1 · Alucinaciones y Pensamiento Crítico',
+        day: 2,
+        dayLabel: 'Día 2',
+        title: 'Uso responsable de la Inteligencia Artificial',
+        type: 'video',
+        youtubeId: 'yq_9LGdveVA',
+        duration: '~5 min',
+        tag: 'Video Corto',
+        actionMode: 'watch',
+      },
+      {
+        id: 'm12-v3',
+        week: 2,
+        weekLabel: 'Semana 2 · Detectar Fakes y Privacidad',
+        day: 1,
+        dayLabel: 'Día 1',
+        title: '¿Es real o hecho con IA? 8 trucos para reconocer fakes',
+        type: 'video',
+        youtubeId: 'Q1S1uKy-J7U',
+        duration: '~5 min',
+        tag: 'Video Corto',
+        actionMode: 'watch',
+      },
+      {
+        id: 'm12-v4',
+        week: 2,
+        weekLabel: 'Semana 2 · Detectar Fakes y Privacidad',
+        day: 2,
+        dayLabel: 'Día 2',
+        title: '¿Cómo identificar cuando un video está hecho con IA?',
+        type: 'video',
+        youtubeId: 'rbPNG5iAK-I',
+        duration: '~3 min',
+        tag: 'Video Corto',
+        actionMode: 'play',
+        tipNote:
+          'La próxima vez que veas un video increíble o sorprendente en redes, aplica al menos 2 de estos trucos antes de compartirlo.',
+      },
+    ],
+    weeklyAssessments: [
+      {
+        week: 1,
+        weekLabel: 'Semana 1 · Alucinaciones y Pensamiento Crítico',
+        quiz: [
+          {
+            question:
+              '¿Qué es una "alucinación" en una Inteligencia Artificial?',
+            options: [
+              'Cuando la IA inventa un dato falso pero lo responde sonando muy segura',
+              'Cuando el computador se queda sin batería',
+              'Cuando una imagen tiene muchos colores',
+            ],
+            correctIndex: 0,
+            feedback:
+              '¡Exacto! Las IAs predicen palabras y a veces inventan datos con mucha seguridad; por eso siempre hay que revisar.',
+          },
+          {
+            question:
+              '¿Qué debes hacer si la IA te da un dato importante para el colegio o un proyecto?',
+            options: [
+              'Creerlo al 100% sin comprobarlo nunca',
+              'Verificarlo en fuentes confiables o contrastarlo antes de darlo por hecho',
+              'Compartirlo de inmediato en todos los grupos',
+            ],
+            correctIndex: 1,
+            feedback:
+              '¡Muy bien! Contrastar datos con fuentes confiables es la marca de un verdadero creador digital.',
+          },
+        ],
+        reflectionPrompt:
+          '¿Qué tipo de información personal NUNCA deberías escribirle a un chat de IA y cómo puedes comprobar si una respuesta de la IA es verdadera?',
+      },
+      {
+        week: 2,
+        weekLabel: 'Semana 2 · Detectar Fakes y Privacidad',
+        quiz: [
+          {
+            question:
+              'Si ves un video viral muy impactante que te provoca mucha emoción o urgencia, ¿qué es lo más inteligente?',
+            options: [
+              'Revisar quién lo publicó, buscar detalles raros y confirmarlo en medios confiables antes de creerlo',
+              'Reenviarlo rápido a todos tus amigos sin pensar',
+              'Asumir que todo lo que aparece en video es real',
+            ],
+            correctIndex: 0,
+            feedback:
+              '¡Correcto! Hacer una pausa, mirar detalles y comprobar la fuente te protege de los fakes y desinformación.',
+          },
+          {
+            question:
+              'Si recibes un audio o video sospechoso de un conocido pidiendo dinero o datos urgentes, ¿qué debes hacer?',
+            options: [
+              'Enviar los datos de inmediato por chat',
+              'Colgar y confirmar directamente con esa persona o con un adulto de confianza por otro medio',
+              'Publicarlo en redes sociales',
+            ],
+            correctIndex: 1,
+            feedback:
+              '¡Excelente! Hoy existen imitaciones de voz y video con IA, así que confirmar por otro medio con un adulto es clave.',
+          },
+        ],
+        reflectionPrompt:
+          'Escribe 3 reglas de oro personales que vas a seguir desde hoy para usar la IA de forma inteligente, segura y creativa.',
+      },
+    ],
     xp: 200,
     coords: { x: 72, y: 81 },
   },

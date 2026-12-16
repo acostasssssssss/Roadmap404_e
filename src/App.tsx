@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { BookOpen, Check, Compass, PlayCircle, X } from 'lucide-react'
+import { BookOpen, Check, Compass, PlayCircle, Trophy, X } from 'lucide-react'
 import { GameHud } from './components/layout/GameHud'
+import { FinalBossModal } from './components/map/FinalBossModal'
 import { MissionDeckModal } from './components/map/MissionDeckModal'
 import { RoadmapMap } from './components/map/RoadmapMap'
 import { SpaceBackground3D } from './components/three/SpaceBackground3D'
@@ -32,8 +33,14 @@ export function App() {
   } = useProgress(MISSION_NODES)
 
   const [selectedNode, setSelectedNode] = useState<MissionNode | null>(null)
+  const [finalBossOpen, setFinalBossOpen] = useState(false)
   const [mentorOpen, setMentorOpen] = useState(false)
   const [mentorTab, setMentorTab] = useState<MentorTab>('tips')
+
+  const finalBossProject = getAnswer('jefe-final-proyecto').trim()
+  const finalBossIdea = getAnswer('jefe-final-idea').trim()
+  const hasFinalBossEntry =
+    finalBossProject.length > 0 || finalBossIdea.length > 0
 
   useEffect(() => {
     if (!mentorOpen) return
@@ -113,6 +120,7 @@ export function App() {
           nodes={MISSION_NODES}
           completedIds={completedIds}
           onSelectNode={setSelectedNode}
+          onSelectFinalBoss={() => setFinalBossOpen(true)}
         />
       </main>
 
@@ -128,6 +136,22 @@ export function App() {
         onToggleWeekCompleted={toggleWeekCompleted}
         getAnswer={getAnswer}
         onSaveAnswer={saveAnswer}
+      />
+
+      {/* Interactive Final Boss Modal */}
+      <FinalBossModal
+        isOpen={finalBossOpen}
+        onClose={() => setFinalBossOpen(false)}
+        completedCount={completedCount}
+        totalCount={totalCount}
+        totalXp={totalXp}
+        level={level}
+        selectedProject={getAnswer('jefe-final-proyecto')}
+        projectIdea={getAnswer('jefe-final-idea')}
+        onSelectProject={(project) =>
+          saveAnswer('jefe-final-proyecto', project)
+        }
+        onSaveIdea={(idea) => saveAnswer('jefe-final-idea', idea)}
       />
 
       {/* Discreet 2-Tab Mentor Guide Drawer */}
@@ -199,9 +223,9 @@ export function App() {
                   }`}
                 >
                   <span>Respuestas de Elías</span>
-                  {answeredNodes.length > 0 && (
+                  {answeredNodes.length + (hasFinalBossEntry ? 1 : 0) > 0 && (
                     <span className="rounded-full bg-white/20 px-1.5 py-0.5 text-[10px]">
-                      {answeredNodes.length}
+                      {answeredNodes.length + (hasFinalBossEntry ? 1 : 0)}
                     </span>
                   )}
                 </button>
@@ -234,7 +258,7 @@ export function App() {
                       </div>
                     ))}
                   </div>
-                ) : answeredNodes.length === 0 ? (
+                ) : answeredNodes.length === 0 && !hasFinalBossEntry ? (
                   <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/[.02] p-6 text-center">
                     <BookOpen
                       className="h-8 w-8 text-slate-500"
@@ -250,6 +274,24 @@ export function App() {
                   </div>
                 ) : (
                   <div className="space-y-3">
+                    {hasFinalBossEntry && (
+                      <div className="rounded-2xl border border-amber-300/35 bg-amber-400/10 p-4">
+                        <div className="flex items-center gap-2 text-xs font-extrabold text-amber-200">
+                          <Trophy className="h-4 w-4" aria-hidden="true" />
+                          <span>Proyecto Jefe Final 🏆</span>
+                        </div>
+                        {finalBossProject && (
+                          <p className="mt-2 text-xs font-bold text-white">
+                            Opción elegida: {finalBossProject}
+                          </p>
+                        )}
+                        {finalBossIdea && (
+                          <div className="mt-2 rounded-xl border border-white/10 bg-[#0B1020]/80 p-3 text-xs leading-5 text-slate-200">
+                            &ldquo;{finalBossIdea}&rdquo;
+                          </div>
+                        )}
+                      </div>
+                    )}
                     {answeredNodes.map((node) => {
                       const written = (answers[node.id] ?? '').trim()
                       const totalSub = node.submodules?.length ?? 0
