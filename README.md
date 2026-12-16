@@ -4,6 +4,8 @@
 
 En lugar de bloques largos de teoría, la plataforma propone avanzar paso a paso por días y semanas con videos cortos/Shorts curados, mini-quizzes interactivos, bitácora escrita y retos prácticos en Visual Studio Code.
 
+![Vista previa de Ruta Code](./public/inicio.png)
+
 ---
 
 ## ✨ Características principales
