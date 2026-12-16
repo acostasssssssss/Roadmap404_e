@@ -90,27 +90,18 @@ export function RoadmapMap({
       className="relative mx-auto w-full max-w-7xl px-4 pb-20 pt-8 sm:px-6 lg:px-8"
     >
       {/* =======================================================
-          DESKTOP: 2.5D Curved Mission Map (md+)
+          DESKTOP: 2.5D Curved Mission Map floating over 3D Space (md+)
          ======================================================= */}
-      <div className="relative hidden md:block">
-        <div className="relative mx-auto aspect-[16/10] min-h-[700px] w-full overflow-visible rounded-[2.25rem] border border-white/10 bg-[#0F172A]/55 shadow-[0_30px_90px_rgba(0,0,0,0.55)] backdrop-blur-md">
-          {/* Subtle inner ambient glow */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[2.25rem]"
-          >
-            <div className="absolute -left-20 top-0 h-72 w-72 rounded-full bg-violet/15 blur-3xl" />
-            <div className="absolute -right-16 bottom-8 h-72 w-72 rounded-full bg-mint/15 blur-3xl" />
-            <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky/10 blur-3xl" />
-          </div>
+      <div className="relative hidden pt-10 md:block">
+        {/* Floating World 1 Label positioned cleanly above Node 01's rocket */}
+        <div className="pointer-events-none absolute left-2 top-0 z-10 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0B1020]/75 px-4 py-1.5 text-xs font-bold tracking-wide text-violet-200 shadow-lg backdrop-blur-md">
+          <Sparkles className="h-3.5 w-3.5 text-violet-300" aria-hidden="true" />
+          MUNDO 1 · FUNDAMENTOS Y PYTHON
+        </div>
 
-          {/* Floating World Labels */}
-          <div className="pointer-events-none absolute left-6 top-3 z-10 inline-flex items-center gap-2 rounded-full border border-violet/35 bg-violet/15 px-4 py-1.5 text-xs font-bold tracking-wide text-violet-200 backdrop-blur-md">
-            <Sparkles className="h-3.5 w-3.5 text-violet-300" aria-hidden="true" />
-            MUNDO 1 · FUNDAMENTOS Y PYTHON
-          </div>
-
-          <div className="pointer-events-none absolute left-6 top-[57%] z-10 inline-flex items-center gap-2 rounded-full border border-sky/35 bg-sky/15 px-4 py-1.5 text-xs font-bold tracking-wide text-sky-200 backdrop-blur-md">
+        <div className="relative mx-auto aspect-[16/10] min-h-[700px] w-full overflow-visible">
+          {/* Floating World 2 Label */}
+          <div className="pointer-events-none absolute left-2 top-[56%] z-10 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0B1020]/75 px-4 py-1.5 text-xs font-bold tracking-wide text-sky-200 shadow-lg backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5 text-sky-300" aria-hidden="true" />
             MUNDO 2 · ERA MODERNA E IA
           </div>
@@ -182,7 +173,7 @@ export function RoadmapMap({
               <div className="grid h-14 w-14 place-items-center rounded-2xl border-2 border-mint/70 bg-emerald-950/90 text-2xl shadow-[0_10px_25px_rgba(25,184,135,0.35)]">
                 🧩
               </div>
-              <span className="mt-2 whitespace-nowrap rounded-full border border-mint/40 bg-ink/90 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300 shadow">
+              <span className="mt-2 whitespace-nowrap rounded-full border border-white/10 bg-[#0B1020]/75 px-2.5 py-0.5 text-[11px] font-bold text-emerald-300 shadow backdrop-blur-md">
                 Scratch Dominado ✓
               </span>
             </div>
@@ -289,7 +280,7 @@ export function RoadmapMap({
                   </div>
 
                   {/* Compact label below node */}
-                  <div className="mt-3 max-w-[132px] rounded-xl border border-white/10 bg-ink/85 px-2.5 py-1 text-center backdrop-blur-md transition group-hover:border-white/25">
+                  <div className="mt-3 max-w-[136px] rounded-xl border border-white/10 bg-[#0B1020]/75 px-2.5 py-1 text-center shadow-lg backdrop-blur-md transition group-hover:border-white/25">
                     <p className="line-clamp-2 text-[11px] font-bold leading-tight text-white">
                       {node.title}
                     </p>
@@ -331,10 +322,10 @@ export function RoadmapMap({
                 <Trophy className="h-7 w-7" aria-hidden="true" />
               </div>
               <span
-                className={`mt-2.5 whitespace-nowrap rounded-full border px-3 py-0.5 text-[11px] font-bold shadow transition ${
+                className={`mt-2.5 whitespace-nowrap rounded-full border px-3 py-0.5 text-[11px] font-bold shadow backdrop-blur-md transition ${
                   allCompleted
-                    ? 'border-amber-300 bg-amber-400/25 text-amber-200'
-                    : 'border-amber-300/30 bg-ink/90 text-amber-200 group-hover:border-amber-300/70'
+                    ? 'border-amber-300/60 bg-[#0B1020]/80 text-amber-200'
+                    : 'border-white/10 bg-[#0B1020]/75 text-amber-200 group-hover:border-amber-300/60'
                 }`}
               >
                 Jefe Final 🏆

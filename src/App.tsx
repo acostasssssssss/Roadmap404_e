@@ -1,6 +1,16 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { ChangeEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { BookOpen, Check, Compass, PlayCircle, Trophy, X } from 'lucide-react'
+import {
+  BookOpen,
+  Check,
+  Compass,
+  Download,
+  PlayCircle,
+  Trophy,
+  Upload,
+  X,
+} from 'lucide-react'
 import { GameHud } from './components/layout/GameHud'
 import { FinalBossModal } from './components/map/FinalBossModal'
 import { MissionDeckModal } from './components/map/MissionDeckModal'
@@ -30,12 +40,47 @@ export function App() {
     totalXp,
     level,
     resetProgress,
+    exportProgress,
+    importProgress,
   } = useProgress(MISSION_NODES)
 
   const [selectedNode, setSelectedNode] = useState<MissionNode | null>(null)
   const [finalBossOpen, setFinalBossOpen] = useState(false)
   const [mentorOpen, setMentorOpen] = useState(false)
   const [mentorTab, setMentorTab] = useState<MentorTab>('tips')
+  const [backupFeedback, setBackupFeedback] = useState<{
+    ok: boolean
+    message: string
+  } | null>(null)
+  const fileInputRef = useRef<HTMLInputElement | null>(null)
+
+  const handleExportBackup = () => {
+    exportProgress()
+    setBackupFeedback({
+      ok: true,
+      message: 'Respaldo descargado (rutacode-progreso-elias.json) ✓',
+    })
+  }
+
+  const handleImportFile = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+
+    const reader = new FileReader()
+    reader.onload = () => {
+      const content = typeof reader.result === 'string' ? reader.result : ''
+      const result = importProgress(content)
+      setBackupFeedback(result)
+    }
+    reader.onerror = () => {
+      setBackupFeedback({
+        ok: false,
+        message: 'No se pudo leer el archivo seleccionado.',
+      })
+    }
+    reader.readAsText(file)
+  }
 
   const finalBossProject = getAnswer('jefe-final-proyecto').trim()
   const finalBossIdea = getAnswer('jefe-final-idea').trim()
@@ -388,8 +433,55 @@ export function App() {
                 )}
               </div>
 
-              <div className="mt-5 border-t border-white/10 pt-4 text-xs text-slate-400">
-                Guía educativa para principiantes · 11 a 13 años
+              {/* Progress Backup Footer (Export / Import JSON) */}
+              <div className="mt-4 border-t border-white/10 pt-4">
+                <p className="text-[11px] font-extrabold uppercase tracking-[.16em] text-slate-300">
+                  Respaldo de Progreso
+                </p>
+
+                <div className="mt-2.5 grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={handleExportBackup}
+                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[.06] px-3 py-2 text-xs font-bold text-white transition hover:border-sky/50 hover:bg-white/10"
+                  >
+                    <Download className="h-3.5 w-3.5 text-sky-300" aria-hidden="true" />
+                    <span>Exportar (.json)</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[.06] px-3 py-2 text-xs font-bold text-white transition hover:border-mint/50 hover:bg-white/10"
+                  >
+                    <Upload className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+                    <span>Importar (.json)</span>
+                  </button>
+
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept=".json"
+                    onChange={handleImportFile}
+                    className="hidden"
+                  />
+                </div>
+
+                {backupFeedback && (
+                  <p
+                    className={`mt-2.5 rounded-xl px-3 py-2 text-[11px] font-semibold ${
+                      backupFeedback.ok
+                        ? 'border border-mint/40 bg-mint/15 text-emerald-200'
+                        : 'border border-rose-400/50 bg-rose-500/15 text-rose-200'
+                    }`}
+                  >
+                    {backupFeedback.message}
+                  </p>
+                )}
+
+                <p className="mt-3 text-[11px] text-slate-500">
+                  Guía educativa para principiantes · 11 a 13 años
+                </p>
               </div>
             </motion.aside>
           </motion.div>

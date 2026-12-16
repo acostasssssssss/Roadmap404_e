@@ -218,6 +218,109 @@ export function useProgress(nodes: MissionNode[]) {
     }
   }, [])
 
+  const exportProgress = useCallback((): void => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return
+
+    const payload = {
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      completedIds: progress.completedIds,
+      watchedVideos: progress.watchedVideos,
+      completedWeeks: progress.completedWeeks,
+      answers: progress.answers,
+    }
+
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: 'application/json',
+    })
+    const url = window.URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'rutacode-progreso-elias.json'
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    window.URL.revokeObjectURL(url)
+  }, [progress])
+
+  const importProgress = useCallback(
+    (rawJson: string): { ok: boolean; message: string } => {
+      try {
+        const parsed: unknown = JSON.parse(rawJson)
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          return {
+            ok: false,
+            message: 'El archivo no tiene el formato de respaldo de Ruta Code.',
+          }
+        }
+
+        const obj = parsed as Record<string, unknown>
+
+        if (
+          !Array.isArray(obj.completedIds) ||
+          !Array.isArray(obj.watchedVideos) ||
+          !Array.isArray(obj.completedWeeks) ||
+          !obj.answers ||
+          typeof obj.answers !== 'object' ||
+          Array.isArray(obj.answers)
+        ) {
+          return {
+            ok: false,
+            message:
+              'Faltan campos válidos en el archivo (completedIds, watchedVideos, completedWeeks o answers).',
+          }
+        }
+
+        const validSet = new Set(validIds)
+
+        const nextCompletedIds = obj.completedIds.filter(
+          (item): item is string =>
+            typeof item === 'string' && validSet.has(item),
+        )
+        const nextWatchedVideos = obj.watchedVideos.filter(
+          (item): item is string => typeof item === 'string',
+        )
+        const nextCompletedWeeks = obj.completedWeeks.filter(
+          (item): item is string => typeof item === 'string',
+        )
+
+        const nextAnswers: Record<string, string> = {}
+        for (const [key, value] of Object.entries(
+          obj.answers as Record<string, unknown>,
+        )) {
+          if (typeof value === 'string') {
+            nextAnswers[key] = value
+          }
+        }
+
+        const nextState: StoredProgress = {
+          completedIds: nextCompletedIds,
+          watchedVideos: nextWatchedVideos,
+          completedWeeks: nextCompletedWeeks,
+          answers: nextAnswers,
+        }
+
+        setProgress(nextState)
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState))
+        } catch {
+          // Ignore storage errors
+        }
+
+        return {
+          ok: true,
+          message: '¡Progreso restaurado correctamente! ✓',
+        }
+      } catch {
+        return {
+          ok: false,
+          message: 'No se pudo leer el archivo JSON. Verifica que no esté dañado.',
+        }
+      }
+    },
+    [validIds],
+  )
+
   const totalCount = nodes.length
   const completedCount = completedIds.length
   const percentage =
@@ -260,5 +363,7 @@ export function useProgress(nodes: MissionNode[]) {
     maxXp,
     level,
     resetProgress,
+    exportProgress,
+    importProgress,
   }
 }

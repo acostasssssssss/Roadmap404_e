@@ -81,10 +81,10 @@ export function SpaceBackground3D() {
     )
 
     const starsMaterial = new THREE.PointsMaterial({
-      size: 0.14,
+      size: 0.13,
       vertexColors: true,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.78,
       depthWrite: false,
     })
 
@@ -136,7 +136,7 @@ export function SpaceBackground3D() {
         color: cfg.color,
         wireframe: true,
         transparent: true,
-        opacity: 0.16,
+        opacity: 0.13,
       })
       const mesh = new THREE.Mesh(cfg.geometry, material)
       mesh.position.set(...cfg.position)
